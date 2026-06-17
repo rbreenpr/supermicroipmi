@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>supermicro-java-ikvm</Name>
+  <Repository>ghcr.io/mistercalvin/supermicro-java-ikvm:latest</Repository>
+  <Registry>https://github.com/MisterCalvin/supermicro-java-ikvm</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/MisterCalvin/supermicro-java-ikvm</Support>
+  <Project>https://github.com/MisterCalvin/supermicro-java-ikvm</Project>
+
+  <Overview>
+Access legacy Supermicro IPMI Java iKVM consoles directly from a browser.
+Supports virtual media mounting, screenshots, and persistent user settings.
+  </Overview>
+
+  <Category>Tools: Network:Remote Access</Category>
+
+  <WebUI>http://[IP]:[PORT:5800]</WebUI>
+
+  <Config Name="Web UI Port"
+          Target="5800"
+          Default="5800"
+          Mode="tcp"
+          Description="Browser-based noVNC interface"
+          Type="Port"
+          Display="always"
+          Required="true"
+          Mask="false">5800</Config>
+
+  <Config Name="VNC Port"
+          Target="5900"
+          Default="5900"
+          Mode="tcp"
+          Description="Direct VNC access"
+          Type="Port"
+          Display="advanced"
+          Required="false"
+          Mask="false">5900</Config>
+
+  <Config Name="Timezone"
+          Target="TZ"
+          Default="America/New_York"
+          Mode=""
+          Description="Container timezone"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">America/New_York</Config>
+
+  <Config Name="PUID"
+          Target="USER_ID"
+          Default="99"
+          Mode=""
+          Description="Unraid User ID"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">99</Config>
+
+  <Config Name="PGID"
+          Target="GROUP_ID"
+          Default="100"
+          Mode=""
+          Description="Unraid Group ID"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">100</Config>
+
+  <Config Name="KVM Host"
+          Target="KVM_HOST"
+          Default=""
+          Mode=""
+          Description="IP address or hostname of the Supermicro IPMI interface"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false"></Config>
+
+  <Config Name="KVM Username"
+          Target="KVM_USER"
+          Default="ADMIN"
+          Mode=""
+          Description="IPMI username"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">ADMIN</Config>
+
+  <Config Name="KVM Password"
+          Target="KVM_PASS"
+          Default=""
+          Mode=""
+          Description="IPMI password"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="true"></Config>
+
+  <Config Name="Display Width"
+          Target="DISPLAY_WIDTH"
+          Default="1024"
+          Mode=""
+          Description="Browser display width"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">1024</Config>
+
+  <Config Name="Display Height"
+          Target="DISPLAY_HEIGHT"
+          Default="768"
+          Mode=""
+          Description="Browser display height"
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">768</Config>
+
+  <Config Name="Config"
+          Target="/config"
+          Default="/mnt/user/appdata/supermicro-java-ikvm"
+          Mode="rw"
+          Description="Persistent application settings"
+          Type="Path"
+          Display="always"
+          Required="true"
+          Mask="false">/mnt/user/appdata/supermicro-java-ikvm</Config>
+
+  <Config Name="Virtual Media"
+          Target="/app/vmedia"
+          Default="/mnt/user/isos"
+          Mode="rw"
+          Description="ISO files available for virtual media mounting"
+          Type="Path"
+          Display="always"
+          Required="false"
+          Mask="false">/mnt/user/isos</Config>
+
+  <Config Name="Screenshots"
+          Target="/app/screenshots"
+          Default="/mnt/user/appdata/supermicro-java-ikvm/screenshots"
+          Mode="rw"
+          Description="Screenshots and recordings"
+          Type="Path"
+          Display="advanced"
+          Required="false"
+          Mask="false">/mnt/user/appdata/supermicro-java-ikvm/screenshots</Config>
+</Container>
